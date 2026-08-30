@@ -1,0 +1,409 @@
+/* ==================== 面试官打分页 ==================== */
+.itv {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* —— 登录卡片 —— */
+.itv-login-card {
+  width: min(440px, 100%);
+  margin: 8vh auto 0;
+}
+
+.itv-login-card .form {
+  gap: 18px;
+}
+
+/* —— 会话条：面试官 + 退出 —— */
+.itv-session {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 13px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--f-zh);
+  font-size: 14px;
+  color: var(--frost);
+}
+
+.itv-session .itv-session-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.itv-session .itv-session-name b {
+  font-family: var(--f-display);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--cyan-bright);
+}
+
+.itv-mini-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--cyan);
+  border-radius: 2px;
+  background: transparent;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--cyan-bright);
+  cursor: pointer;
+  transition: background 160ms ease, box-shadow 160ms ease;
+}
+
+.itv-mini-btn:hover {
+  background: rgba(95, 212, 255, 0.1);
+  box-shadow: 0 0 18px rgba(95, 212, 255, 0.3);
+}
+
+/* —— 筛选 + 搜索工具条 —— */
+.itv-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.itv-filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.itv-filter-btn {
+  padding: 7px 14px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  font-family: var(--f-zh);
+  font-size: 13px;
+  color: var(--frost);
+  cursor: pointer;
+  transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.itv-filter-btn:hover {
+  color: var(--ice);
+  background: rgba(95, 212, 255, 0.08);
+}
+
+.itv-filter-btn.active {
+  color: var(--cyan-bright);
+  border-color: rgba(95, 212, 255, 0.45);
+  background: rgba(95, 212, 255, 0.1);
+}
+
+.itv-search {
+  flex: 1;
+  min-width: 200px;
+  max-width: 320px;
+}
+
+/* —— 候选人卡片列表 —— */
+.itv-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.itv-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: rgba(6, 15, 46, 0.45);
+  font-family: var(--f-zh);
+  color: var(--ice);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.itv-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--cyan);
+  box-shadow: 0 0 24px rgba(95, 212, 255, 0.28);
+}
+
+.itv-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.itv-card-name {
+  font-family: var(--f-display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--white);
+}
+
+.itv-card-grade {
+  font-size: 12px;
+  color: var(--frost);
+}
+
+.itv-card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.itv-dept-chip {
+  padding: 3px 10px;
+  border: 1px solid rgba(95, 212, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(95, 212, 255, 0.06);
+  font-size: 12px;
+  color: var(--ice);
+}
+
+.itv-dept-chip.second {
+  border-style: dashed;
+  color: var(--frost);
+}
+
+.itv-score-badge {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 2px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.itv-score-badge.scored {
+  color: var(--cyan-bright);
+  border: 1px solid rgba(95, 212, 255, 0.45);
+  background: rgba(95, 212, 255, 0.12);
+  text-shadow: 0 0 8px rgba(95, 212, 255, 0.5);
+}
+
+.itv-score-badge.unscored {
+  color: var(--frost-dim);
+  border: 1px solid var(--line-strong);
+  background: rgba(3, 8, 26, 0.5);
+}
+
+/* —— 列表状态（加载 / 空 / 失败） —— */
+.itv-status {
+  padding: 26px 20px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 4px;
+  font-family: var(--f-zh);
+  font-size: 14px;
+  text-align: center;
+  color: var(--frost);
+}
+
+/* —— 打分页布局：左信息 右打分 —— */
+.itv-score-layout {
+  display: grid;
+  grid-template-columns: 400px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .itv-score-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.itv-score-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.itv-score-title h2 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 21px;
+  letter-spacing: 0.01em;
+  color: var(--white);
+}
+
+/* —— 只读报名信息面板 —— */
+.itv-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.itv-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 1px solid rgba(95, 212, 255, 0.14);
+  border-radius: 2px;
+  background: rgba(6, 15, 46, 0.4);
+}
+
+.itv-info-item.span-all {
+  grid-column: 1 / -1;
+}
+
+.itv-info-item span {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--frost-dim);
+}
+
+.itv-info-item p {
+  margin: 0;
+  font-family: var(--f-zh);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ice);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (max-width: 520px) {
+  .itv-info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* —— 打分维度 —— */
+.itv-dim {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(95, 212, 255, 0.12);
+}
+
+.itv-dim-label {
+  flex-shrink: 0;
+  width: 84px;
+  font-family: var(--f-display);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ice);
+}
+
+.itv-dim-blocks {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.itv-score-block {
+  width: 46px;
+  height: 38px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: rgba(3, 8, 26, 0.55);
+  font-family: var(--f-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--frost);
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.itv-score-block:hover {
+  border-color: var(--cyan);
+  color: var(--cyan-bright);
+  box-shadow: 0 0 12px rgba(95, 212, 255, 0.3);
+}
+
+.itv-score-block.active {
+  border-color: var(--cyan);
+  background: linear-gradient(135deg, var(--blue-deep), var(--blue));
+  color: var(--white);
+  box-shadow: 0 0 16px rgba(61, 126, 255, 0.45);
+  text-shadow: 0 0 8px rgba(143, 234, 255, 0.6);
+}
+
+/* —— 合计总分 —— */
+.itv-total-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 1px solid rgba(95, 212, 255, 0.2);
+  border-radius: 2px;
+  background: rgba(6, 15, 46, 0.55);
+  font-family: var(--f-zh);
+  font-size: 13px;
+  color: var(--frost);
+}
+
+.itv-total-bar strong {
+  font-family: var(--f-display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--cyan-bright);
+  text-shadow: 0 0 14px rgba(95, 212, 255, 0.5);
+}
+
+.itv .submit-error {
+	margin-top: 16px;
+}
+
+.itv-comment-field {
+	margin-top: 22px;
+}
+
+.itv-score-actions {
+	margin-top: 16px;
+}
+
+/* —— 提交成功 toast —— */
+.itv-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 36px;
+  z-index: 50;
+  padding: 12px 22px;
+  border: 1px solid rgba(77, 255, 176, 0.5);
+  border-radius: 2px;
+  background: rgba(6, 15, 46, 0.92);
+  box-shadow: 0 0 24px rgba(77, 255, 176, 0.3);
+  font-family: var(--f-zh);
+  font-size: 14px;
+  color: var(--success);
+  animation: toast-in 0.3s ease both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
