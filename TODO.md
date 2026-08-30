@@ -7,3 +7,9 @@
 - [x] 三页状态切换导航 + 顶栏会徽
 - [ ] 部门招新推文链接已接入，后续如有更新替换 data.js
 - [ ] 活动照片补充（如需新增，放 public/image 并更新 data.js）
+
+## 面试打分系统
+- [x] scores 表 SQL（sql/create_scores.sql，需在 Neon 执行）
+- [x] 面试官打分页 /interview（口令+姓名登录、部门筛选、四维打分、评语）
+- [x] 管理端汇总页 /admin（平均分排行、评语明细、导出 CSV）
+- [ ] Neon 执行建表 SQL、Vercel 配置环境变量 INTERVIEW_KEY / ADMIN_KEY 后上线
