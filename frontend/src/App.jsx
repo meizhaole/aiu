@@ -4,6 +4,18 @@ import { EMBLEM } from './data'
 import Home from './pages/Home'
 import About from './pages/About'
 import Register from './pages/Register'
+import Interview from './pages/Interview'
+import Admin from './pages/Admin'
+
+// 路径 -> 页面映射（interview/admin 为隐藏入口，不在导航栏出现）
+const HIDDEN_ROUTES = {
+	'/interview': 'interview',
+	'/admin': 'admin',
+}
+
+function getInitialView() {
+	return HIDDEN_ROUTES[window.location.pathname] || 'home'
+}
 
 const NAV_ITEMS = [
   { key: 'home', label: '首页' },
@@ -41,11 +53,23 @@ function Topbar({ view, onNavigate }) {
 }
 
 export default function App() {
-  const [view, setView] = useState('home')
+  const [view, setView] = useState(getInitialView)
 
   const go = (next) => {
     setView(next)
+    if (window.location.pathname !== '/') {
+      window.history.pushState(null, '', '/')
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  // 隐藏页面为独立工具，不带站点顶栏
+  if (view === 'interview') {
+    return <Interview />
+  }
+
+  if (view === 'admin') {
+    return <Admin />
   }
 
   return (
