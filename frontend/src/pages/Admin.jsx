@@ -188,7 +188,7 @@ export default function Admin() {
 
   const handleDeptChange = (item, department) => {
     setDeptDrafts((current) => ({ ...current, [item.registrationId]: department }))
-    // 已留下的成员改选部门时立即更新决定
+    // 已通过的成员改选部门时立即更新决定
     if (item.decisionStatus === 'kept') {
       submitDecision(item, 'kept', department)
     }
@@ -246,6 +246,12 @@ export default function Admin() {
     return list.filter((item) => item.firstChoiceDepartment === filter)
   }, [list, filter])
 
+  const keptCount = useMemo(() => (list || []).filter((item) => item.decisionStatus === 'kept').length, [list])
+  const eliminatedCount = useMemo(
+    () => (list || []).filter((item) => item.decisionStatus === 'eliminated').length,
+    [list],
+  )
+
   // —— 步骤1：登录 ——
   if (!apiKey) {
     return (
@@ -278,36 +284,45 @@ export default function Admin() {
   // —— 步骤2：汇总看板 ——
   return (
     <main className="admin">
-      <div className="admin-topbar">
+      <header className="admin-topbar">
         <div className="admin-title">
           <span className="hud-dot" />
-          <h1>面试评分汇总</h1>
+          <div className="admin-title-text">
+            <h1>面试评分汇总</h1>
+            <span className="admin-title-sub">RECRUITMENT · SCORE DECK</span>
+          </div>
         </div>
         <div className="admin-actions">
           <button type="button" className="primary-btn admin-btn" onClick={handleExport} disabled={exporting}>
             {exporting ? '导出中...' : '导出评分 CSV'}
           </button>
           <button type="button" className="primary-btn admin-btn" onClick={handleExportKept} disabled={exportingKept}>
-            {exportingKept ? '导出中...' : filter === '全部' ? '导出留任名单' : `导出${filter}留任名单`}
+            {exportingKept ? '导出中...' : filter === '全部' ? '导出通过名单' : `导出${filter}通过名单`}
           </button>
           <button type="button" className="secondary-btn admin-btn" onClick={handleLogout}>
             退出
           </button>
         </div>
-      </div>
+      </header>
 
-      <div className="admin-filter" role="group" aria-label="部门筛选">
-        {DEPARTMENT_FILTERS.map((dept) => (
-          <button
-            type="button"
-            key={dept}
-            className={`seg-btn ${filter === dept ? 'active' : ''}`}
-            aria-pressed={filter === dept}
-            onClick={() => setFilter(dept)}
-          >
-            {dept}
-          </button>
-        ))}
+      <div className="admin-toolbar">
+        <div className="admin-filter" role="group" aria-label="部门筛选">
+          {DEPARTMENT_FILTERS.map((dept) => (
+            <button
+              type="button"
+              key={dept}
+              className={`seg-btn ${filter === dept ? 'active' : ''}`}
+              aria-pressed={filter === dept}
+              onClick={() => setFilter(dept)}
+            >
+              {dept}
+            </button>
+          ))}
+        </div>
+        <span className="admin-counts">
+          报名 <b>{list?.length ?? 0}</b> · 通过 <b className="is-kept">{keptCount}</b> · 淘汰{' '}
+          <b className="is-elim">{eliminatedCount}</b>
+        </span>
       </div>
 
       <section className="admin-panel admin-board">
@@ -329,6 +344,7 @@ export default function Admin() {
             {filteredList.map((item) => {
               const avg = item.avgTotalScore
               const expanded = expandedId === item.registrationId
+              const rankNo = rankMap.get(item.registrationId) ?? 0
               return (
                 <div className={`rank-item ${expanded ? 'is-expanded' : ''}`} key={item.registrationId}>
                   <button
@@ -337,14 +353,16 @@ export default function Admin() {
                     aria-expanded={expanded}
                     onClick={() => setExpandedId(expanded ? null : item.registrationId)}
                   >
-                    <span className="rank-no">{rankMap.get(item.registrationId) ?? '—'}</span>
+                    <span className={`rank-no ${rankNo === 1 ? 'top1' : rankNo === 2 ? 'top2' : rankNo === 3 ? 'top3' : ''}`}>
+                      {rankNo || '—'}
+                    </span>
                     <span className="rank-name">
                       <span className="rank-name-line">
                         {item.name}
                         {item.decisionStatus ? (
                           <span className={`rank-decision-badge ${item.decisionStatus}`}>
                             {item.decisionStatus === 'kept'
-                              ? `留 · ${item.decisionDepartment || '未分部门'}`
+                              ? `通过 · ${item.decisionDepartment || '未分部门'}`
                               : '淘汰'}
                           </span>
                         ) : null}
@@ -373,7 +391,7 @@ export default function Admin() {
                             disabled={decisionBusyId === item.registrationId}
                             onClick={() => submitDecision(item, 'kept')}
                           >
-                            留下
+                            通过
                           </button>
                           <button
                             type="button"

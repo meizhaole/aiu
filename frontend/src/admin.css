@@ -79,6 +79,7 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
+  padding-top: clamp(48px, 7vh, 76px);
   padding-bottom: 56px;
 }
 
@@ -109,10 +110,24 @@
   margin: 0;
   font-family: var(--f-display);
   font-weight: 700;
-  font-size: 26px;
+  font-size: 28px;
   letter-spacing: 0.04em;
   color: var(--white);
   text-shadow: 0 0 20px rgba(95, 212, 255, 0.35);
+}
+
+.admin-title-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-title-sub {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--frost-dim);
 }
 
 .admin-actions {
@@ -125,7 +140,15 @@
   min-height: 42px;
 }
 
-/* —— 部门筛选 —— */
+/* —— 部门筛选 + 统计 —— */
+.admin-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
 .admin-filter {
   display: inline-flex;
   align-self: flex-start;
@@ -143,9 +166,49 @@
   letter-spacing: 0.08em;
 }
 
+.admin-counts {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--frost);
+}
+
+.admin-counts b {
+  font-family: var(--f-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cyan-bright);
+}
+
+.admin-counts b.is-kept {
+  color: var(--success);
+}
+
+.admin-counts b.is-elim {
+  color: var(--alert);
+}
+
 /* —— 排行表格 —— */
 .admin-board {
   padding: 24px 22px;
+}
+
+/* HUD 边角框 */
+.admin-board::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  pointer-events: none;
+  opacity: 0.45;
+  background:
+    linear-gradient(var(--cyan), var(--cyan)) left top / 16px 1px no-repeat,
+    linear-gradient(var(--cyan), var(--cyan)) left top / 1px 16px no-repeat,
+    linear-gradient(var(--cyan), var(--cyan)) right top / 16px 1px no-repeat,
+    linear-gradient(var(--cyan), var(--cyan)) right top / 1px 16px no-repeat,
+    linear-gradient(var(--cyan), var(--cyan)) left bottom / 16px 1px no-repeat,
+    linear-gradient(var(--cyan), var(--cyan)) left bottom / 1px 16px no-repeat,
+    linear-gradient(var(--cyan), var(--cyan)) right bottom / 16px 1px no-repeat,
+    linear-gradient(var(--cyan), var(--cyan)) right bottom / 1px 16px no-repeat;
 }
 
 .admin-status {
@@ -177,7 +240,8 @@
 }
 
 .rank-head {
-  padding: 0 14px;
+  padding: 0 14px 10px;
+  border-bottom: 1px solid rgba(95, 212, 255, 0.16);
   font-family: var(--f-mono);
   font-size: 11px;
   letter-spacing: 0.14em;
@@ -189,13 +253,39 @@
   border: 1px solid rgba(95, 212, 255, 0.16);
   border-radius: 2px;
   background: rgba(6, 15, 46, 0.4);
-  transition: border-color 180ms ease, box-shadow 180ms ease;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  animation: rank-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
+
+@keyframes rank-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rank-item:nth-child(1) { animation-delay: 0.02s; }
+.rank-item:nth-child(2) { animation-delay: 0.06s; }
+.rank-item:nth-child(3) { animation-delay: 0.1s; }
+.rank-item:nth-child(4) { animation-delay: 0.14s; }
+.rank-item:nth-child(5) { animation-delay: 0.18s; }
+.rank-item:nth-child(6) { animation-delay: 0.22s; }
+.rank-item:nth-child(7) { animation-delay: 0.26s; }
+.rank-item:nth-child(8) { animation-delay: 0.3s; }
 
 .rank-item:hover,
 .rank-item.is-expanded {
   border-color: rgba(95, 212, 255, 0.45);
   box-shadow: 0 0 18px rgba(95, 212, 255, 0.18);
+}
+
+.rank-item:hover {
+  transform: translateY(-2px);
 }
 
 .rank-row {
@@ -215,6 +305,21 @@
   font-weight: 600;
   color: var(--cyan-bright);
   text-shadow: 0 0 12px rgba(95, 212, 255, 0.5);
+}
+
+.rank-no.top1 {
+  color: #ffd76a;
+  text-shadow: 0 0 14px rgba(255, 215, 106, 0.6);
+}
+
+.rank-no.top2 {
+  color: #dbe4ff;
+  text-shadow: 0 0 14px rgba(219, 228, 255, 0.55);
+}
+
+.rank-no.top3 {
+  color: #ffb38a;
+  text-shadow: 0 0 14px rgba(255, 179, 138, 0.55);
 }
 
 .rank-name {
