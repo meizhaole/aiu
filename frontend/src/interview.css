@@ -300,9 +300,9 @@
 
 .itv-dim-label {
   flex-shrink: 0;
-  width: 84px;
+  width: 110px;
   font-family: var(--f-display);
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--ice);
@@ -310,17 +310,17 @@
 
 .itv-dim-blocks {
   display: inline-flex;
-  gap: 8px;
+  gap: 10px;
 }
 
 .itv-score-block {
-  width: 46px;
-  height: 38px;
+  width: 66px;
+  height: 54px;
   border: 1px solid var(--line-strong);
   border-radius: 2px;
   background: rgba(3, 8, 26, 0.55);
   font-family: var(--f-display);
-  font-size: 15px;
+  font-size: 21px;
   font-weight: 600;
   color: var(--frost);
   cursor: pointer;
