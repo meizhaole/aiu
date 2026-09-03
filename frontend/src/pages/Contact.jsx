@@ -23,7 +23,7 @@ export default function Contact() {
             desc="扫码加入招新群，获取最新通知与后续安排。"
           />
           <figure className="contact-image-card">
-            <img className="contact-image" src="/image/招新群.jpg" alt="人工智能协会招新群" />
+            <img className="contact-image" src="/image/招新群.webp" alt="人工智能协会招新群" />
           </figure>
         </section>
 

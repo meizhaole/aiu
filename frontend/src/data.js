@@ -1,4 +1,4 @@
-export const EMBLEM = '/image/aiu_logo.png'
+export const EMBLEM = '/image/aiu_logo.webp'
 
 export const NAV_ITEMS = [
   { to: '/', label: '首页', end: true },
@@ -128,7 +128,7 @@ export const DEPARTMENTS = [
     heroIntro:
       '创智部是协会里最接近“把想法做出来”的地方，从功能验证到项目展示，大家会在真实协作中一起成长。',
     tags: ['项目开发', '技术探索', '作品实现'],
-    logo: '/image/cz_logo.jpg',
+    logo: '/image/cz_logo.webp',
     link: 'https://mp.weixin.qq.com/s/queEfOTnIjlVcyfn2dDPtQ',
     responsibilities: [
       '参与前端页面、小程序原型和轻量项目的设计与开发。',
@@ -168,7 +168,7 @@ export const DEPARTMENTS = [
     heroIntro:
       '运营部是协会的节奏中枢，负责把每一场分享、每一次招新、每一个内容栏目组织成清晰且有吸引力的体验。',
     tags: ['活动策划', '社群运营', '内容统筹'],
-    logo: '/image/yy_logo.jpg',
+    logo: '/image/yy_logo.webp',
     link: 'https://mp.weixin.qq.com/s/EqCONnoo78-qgxkhfrEO_Q',
     responsibilities: [
       '策划学期主题活动、工作坊和开放日的整体流程。',
@@ -208,7 +208,7 @@ export const DEPARTMENTS = [
     heroIntro:
       '宣传部是协会的视觉与传播窗口，负责把复杂信息整理成更有吸引力、也更容易理解的表达方式。',
     tags: ['视觉设计', '品牌传播', '内容包装'],
-    logo: '/image/xc_logo.jpg',
+    logo: '/image/xc_logo.webp',
     link: 'https://mp.weixin.qq.com/s/KJa6xAZnK8IiYRZvXbvV5Q',
     responsibilities: [
       '设计招新海报、活动主视觉、社交平台封面和图文物料。',
@@ -248,7 +248,7 @@ export const DEPARTMENTS = [
     heroIntro:
       '外联部让协会不只停留在内部运作，而是持续和校内组织、企业伙伴、兄弟社团建立合作连接。',
     tags: ['资源链接', '沟通谈判', '合作拓展'],
-    logo: '/image/wl_logo.png',
+    logo: '/image/wl_logo.webp',
     link: 'https://mp.weixin.qq.com/s/xNU1MSK5w71nIZytQT6DOg',
     responsibilities: [
       '对接校内外合作资源，推动讲座、赛事、联合活动等机会落地。',
@@ -290,17 +290,17 @@ export const DEPARTMENT_MAP = Object.fromEntries(
 
 export const TEAM_BUILDING_ITEMS = [
   {
-    img: '/image/pobing.png',
+    img: '/image/pobing.webp',
     title: '破冰迎新',
     detail: '用轻任务和互动游戏欢迎新成员，让第一次见面就能快速打破陌生感。',
   },
   {
-    img: '/image/peixun.png',
+    img: '/image/peixun.webp',
     title: '线下培训',
     detail: '围绕工具入门、项目协作和竞赛经验开展系统化训练，帮助大家逐步上手。',
   },
   {
-    img: '/image/jiangzuo.jpg',
+    img: '/image/jiangzuo.webp',
     title: '专题讲座',
     detail: '邀请老师、学长学姐和行业伙伴分享视角，让技术理解和职业认知一起推进。',
   },
@@ -310,12 +310,12 @@ export const TEAM_BUILDING_ITEMS = [
     detail: '在固定的协作节奏里同步信息、复盘活动，也让跨部门合作更顺畅。',
   },
   {
-    img: '/image/ruikang.png',
+    img: '/image/ruikang.webp',
     title: '赛事支持',
     detail: '从组队、训练到展示打磨，协会会在成员参加科创赛事时提供持续支持。',
   },
   {
-    img: '/image/tuanjian.png',
+    img: '/image/tuanjian.webp',
     title: '团建活动',
     detail: '在任务之外认真经营彼此间的连接感，让团队信任不只停留在线上沟通里。',
   },
