@@ -48,6 +48,8 @@ function buildSummaryRows(registrationRows) {
 				gradeMajorClass: row.grade_major_class,
 				firstChoiceDepartment: row.first_choice_department,
 				secondChoiceDepartment: row.second_choice_department,
+				decisionStatus: row.decision_status,
+				decisionDepartment: row.decision_department,
 				scores: [],
 			};
 			grouped.set(row.id, entry);
@@ -133,6 +135,36 @@ function buildCsv(rows) {
 	return lines.join('\r\n');
 }
 
+function buildKeptCsv(rows) {
+	const header = [
+		'姓名',
+		'学院',
+		'年级专业班级',
+		'第一志愿',
+		'第二志愿',
+		'最终部门',
+		'平均分',
+		'评分人数',
+	];
+
+	const lines = [header.map(escapeCsvField).join(',')];
+
+	for (const row of rows) {
+		lines.push([
+			row.name,
+			row.college,
+			row.gradeMajorClass,
+			row.firstChoiceDepartment,
+			row.secondChoiceDepartment,
+			row.decisionDepartment,
+			row.avgTotalScore === null ? '' : String(row.avgTotalScore),
+			String(row.scoreCount),
+		].map(escapeCsvField).join(','));
+	}
+
+	return lines.join('\r\n');
+}
+
 export default async function handler(req, res) {
 	if (req.method !== 'GET') {
 		res.setHeader('Allow', 'GET');
@@ -153,13 +185,22 @@ export default async function handler(req, res) {
 
 	const department = getTrimmedString(req.query.department);
 	const isCsvExport = getTrimmedString(req.query.export) === 'csv';
+	const isKeptList = getTrimmedString(req.query.list) === 'kept';
 
 	const params = [];
 	const conditions = [];
 
+	if (isKeptList) {
+		conditions.push(`d.status = 'kept'`);
+	}
+
 	if (department) {
 		params.push(department);
-		conditions.push(`r.first_choice_department = $${params.length}`);
+		conditions.push(
+			isKeptList
+				? `d.department = $${params.length}`
+				: `r.first_choice_department = $${params.length}`,
+		);
 	}
 
 	const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
@@ -178,9 +219,12 @@ export default async function handler(req, res) {
 					s.total_score,
 					s.dimension_scores,
 					s.comment,
-					s.updated_at
+					s.updated_at,
+					d.status AS decision_status,
+					d.department AS decision_department
 				FROM registrations r
 				LEFT JOIN scores s ON s.registration_id = r.id
+				LEFT JOIN decisions d ON d.registration_id = r.id
 				${whereClause}
 				ORDER BY r.id ASC, s.updated_at ASC
 			`,
@@ -191,9 +235,13 @@ export default async function handler(req, res) {
 		sortSummaryRows(rows);
 
 		if (isCsvExport) {
+			const csv = isKeptList ? buildKeptCsv(rows) : buildCsv(rows);
 			res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-			res.setHeader('Content-Disposition', 'attachment; filename="interview-scores.csv"');
-			return res.status(200).send('\uFEFF' + buildCsv(rows));
+			res.setHeader(
+				'Content-Disposition',
+				`attachment; filename="${isKeptList ? 'kept-members' : 'interview-scores'}.csv"`,
+			);
+			return res.status(200).send('\uFEFF' + csv);
 		}
 
 		return sendJson(res, 200, {
