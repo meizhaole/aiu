@@ -226,6 +226,35 @@
   color: var(--white);
 }
 
+.rank-name-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rank-decision-badge {
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-family: var(--f-zh);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.rank-decision-badge.kept {
+  color: var(--success);
+  border: 1px solid rgba(77, 255, 176, 0.45);
+  background: rgba(77, 255, 176, 0.1);
+  text-shadow: 0 0 8px rgba(77, 255, 176, 0.4);
+}
+
+.rank-decision-badge.eliminated {
+  color: var(--alert);
+  border: 1px solid rgba(255, 93, 122, 0.45);
+  background: rgba(255, 93, 122, 0.1);
+}
+
 .rank-name-meta {
   font-family: var(--f-zh);
   font-size: 12px;
@@ -278,6 +307,83 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+/* —— 淘汰 / 留下决策条 —— */
+.decision-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border: 1px solid rgba(95, 212, 255, 0.16);
+  border-radius: 2px;
+  background: rgba(6, 15, 46, 0.5);
+}
+
+.decision-btns {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.decision-btn {
+  padding: 9px 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: transparent;
+  font-family: var(--f-zh);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: var(--frost);
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.decision-btn:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.decision-btn.keep:hover,
+.decision-btn.keep.active {
+  border-color: rgba(77, 255, 176, 0.6);
+  color: var(--success);
+  background: rgba(77, 255, 176, 0.1);
+  box-shadow: 0 0 14px rgba(77, 255, 176, 0.25);
+}
+
+.decision-btn.elim:hover,
+.decision-btn.elim.active {
+  border-color: rgba(255, 93, 122, 0.6);
+  color: var(--alert);
+  background: rgba(255, 93, 122, 0.1);
+  box-shadow: 0 0 14px rgba(255, 93, 122, 0.25);
+}
+
+.decision-dept-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--f-zh);
+  font-size: 13px;
+  color: var(--frost);
+}
+
+.decision-dept {
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: rgba(3, 8, 26, 0.7);
+  font-family: var(--f-zh);
+  font-size: 14px;
+  color: var(--ice);
+  cursor: pointer;
+}
+
+.decision-dept:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 12px rgba(95, 212, 255, 0.3);
 }
 
 .score-cards {

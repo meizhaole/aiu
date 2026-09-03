@@ -74,6 +74,9 @@ export default function Admin() {
   const [filter, setFilter] = useState('全部')
   const [expandedId, setExpandedId] = useState(null)
   const [exporting, setExporting] = useState(false)
+  const [exportingKept, setExportingKept] = useState(false)
+  const [decisionBusyId, setDecisionBusyId] = useState(null)
+  const [deptDrafts, setDeptDrafts] = useState({})
 
   useEffect(() => {
     const stored = readStoredKey()
@@ -140,11 +143,11 @@ export default function Admin() {
     setLoadError('')
   }
 
-  const handleExport = async () => {
-    setExporting(true)
+  const downloadCsv = async (query, filename, setStatus) => {
+    setStatus(true)
     setLoadError('')
     try {
-      const response = await fetch('/api/summary?export=csv', {
+      const response = await fetch(`/api/summary?export=csv&${query}`, {
         headers: { 'x-api-key': apiKey },
       })
       if (!response.ok) {
@@ -156,7 +159,7 @@ export default function Admin() {
       const url = URL.createObjectURL(blob)
       const link = document.createElement('a')
       link.href = url
-      link.download = 'interview-scores.csv'
+      link.download = filename
       document.body.appendChild(link)
       link.click()
       link.remove()
@@ -164,7 +167,70 @@ export default function Admin() {
     } catch {
       setLoadError('导出失败，请稍后重试')
     } finally {
-      setExporting(false)
+      setStatus(false)
+    }
+  }
+
+  const handleExport = () => downloadCsv('', 'interview-scores.csv', setExporting)
+
+  const handleExportKept = () => {
+    const query = filter === '全部' ? 'list=kept' : `list=kept&department=${encodeURIComponent(filter)}`
+    downloadCsv(query, 'kept-members.csv', setExportingKept)
+  }
+
+  const deptOptions = DEPARTMENT_FILTERS.filter((dept) => dept !== '全部')
+
+  const deptOf = (item) =>
+    deptDrafts[item.registrationId] ??
+    item.decisionDepartment ??
+    item.firstChoiceDepartment ??
+    deptOptions[0]
+
+  const handleDeptChange = (item, department) => {
+    setDeptDrafts((current) => ({ ...current, [item.registrationId]: department }))
+    // 已留下的成员改选部门时立即更新决定
+    if (item.decisionStatus === 'kept') {
+      submitDecision(item, 'kept', department)
+    }
+  }
+
+  async function submitDecision(item, status, department) {
+    setDecisionBusyId(item.registrationId)
+    setLoadError('')
+    try {
+      const response = await fetch('/api/decision', {
+        method: 'POST',
+        headers: { 'x-api-key': apiKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          registrationId: item.registrationId,
+          status,
+          department: status === 'kept' ? department || deptOf(item) : '',
+        }),
+      })
+      if (response.status === 401) {
+        setLoadError('登录状态已失效，请重新登录')
+        handleLogout()
+        return
+      }
+      const result = await response.json().catch(() => null)
+      if (!response.ok || !result?.success) {
+        throw new Error(result?.message || '操作失败，请稍后重试')
+      }
+      setList((current) =>
+        current.map((row) =>
+          row.registrationId === item.registrationId
+            ? {
+                ...row,
+                decisionStatus: status,
+                decisionDepartment: status === 'kept' ? department || deptOf(item) : null,
+              }
+            : row,
+        ),
+      )
+    } catch (error) {
+      setLoadError(error instanceof Error ? error.message : '操作失败，请稍后重试')
+    } finally {
+      setDecisionBusyId(null)
     }
   }
 
@@ -219,7 +285,10 @@ export default function Admin() {
         </div>
         <div className="admin-actions">
           <button type="button" className="primary-btn admin-btn" onClick={handleExport} disabled={exporting}>
-            {exporting ? '导出中...' : '导出 CSV'}
+            {exporting ? '导出中...' : '导出评分 CSV'}
+          </button>
+          <button type="button" className="primary-btn admin-btn" onClick={handleExportKept} disabled={exportingKept}>
+            {exportingKept ? '导出中...' : filter === '全部' ? '导出留任名单' : `导出${filter}留任名单`}
           </button>
           <button type="button" className="secondary-btn admin-btn" onClick={handleLogout}>
             退出
@@ -270,7 +339,16 @@ export default function Admin() {
                   >
                     <span className="rank-no">{rankMap.get(item.registrationId) ?? '—'}</span>
                     <span className="rank-name">
-                      {item.name}
+                      <span className="rank-name-line">
+                        {item.name}
+                        {item.decisionStatus ? (
+                          <span className={`rank-decision-badge ${item.decisionStatus}`}>
+                            {item.decisionStatus === 'kept'
+                              ? `留 · ${item.decisionDepartment || '未分部门'}`
+                              : '淘汰'}
+                          </span>
+                        ) : null}
+                      </span>
                       <small className="rank-name-meta">
                         {item.college || '—'} · {item.gradeMajorClass || '—'}
                       </small>
@@ -287,6 +365,41 @@ export default function Admin() {
                   </button>
                   {expanded ? (
                     <div className="rank-detail">
+                      <div className="decision-bar">
+                        <div className="decision-btns">
+                          <button
+                            type="button"
+                            className={`decision-btn keep ${item.decisionStatus === 'kept' ? 'active' : ''}`}
+                            disabled={decisionBusyId === item.registrationId}
+                            onClick={() => submitDecision(item, 'kept')}
+                          >
+                            留下
+                          </button>
+                          <button
+                            type="button"
+                            className={`decision-btn elim ${item.decisionStatus === 'eliminated' ? 'active' : ''}`}
+                            disabled={decisionBusyId === item.registrationId}
+                            onClick={() => submitDecision(item, 'eliminated')}
+                          >
+                            淘汰
+                          </button>
+                        </div>
+                        <label className="decision-dept-label">
+                          最终部门
+                          <select
+                            className="decision-dept"
+                            value={deptOf(item)}
+                            disabled={decisionBusyId === item.registrationId}
+                            onChange={(event) => handleDeptChange(item, event.target.value)}
+                          >
+                            {deptOptions.map((dept) => (
+                              <option key={dept} value={dept}>
+                                {dept}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                      </div>
                       {(!item.scores || item.scores.length === 0) ? (
                         <p className="admin-status">暂无面试官评分</p>
                       ) : (
