@@ -269,7 +269,12 @@ export default function Admin() {
                     onClick={() => setExpandedId(expanded ? null : item.registrationId)}
                   >
                     <span className="rank-no">{rankMap.get(item.registrationId) ?? '—'}</span>
-                    <span className="rank-name">{item.name}</span>
+                    <span className="rank-name">
+                      {item.name}
+                      <small className="rank-name-meta">
+                        {item.college || '—'} · {item.gradeMajorClass || '—'}
+                      </small>
+                    </span>
                     <span className="rank-score">
                       <strong>{avg === null || avg === undefined ? '—' : Number(avg).toFixed(2)}</strong>
                       <span className="rank-bar">
@@ -282,16 +287,6 @@ export default function Admin() {
                   </button>
                   {expanded ? (
                     <div className="rank-detail">
-                      <div className="rank-profile">
-                        <span className="rank-profile-item">
-                          <i>学院</i>
-                          <b>{item.college || '—'}</b>
-                        </span>
-                        <span className="rank-profile-item">
-                          <i>年级 / 专业 / 班级</i>
-                          <b>{item.gradeMajorClass || '—'}</b>
-                        </span>
-                      </div>
                       {(!item.scores || item.scores.length === 0) ? (
                         <p className="admin-status">暂无面试官评分</p>
                       ) : (
