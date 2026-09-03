@@ -34,7 +34,7 @@ function readStoredAuth() {
 function authHeaders(auth) {
 	return {
 		'x-api-key': auth.key,
-		'x-interviewer-name': auth.name,
+		'Content-Type': 'application/json',
 	}
 }
 
@@ -81,7 +81,11 @@ export default function Interview() {
 			setListLoading(true)
 			setListError('')
 			try {
-				const response = await fetch('/api/candidates', { headers: authHeaders(currentAuth) })
+				const response = await fetch('/api/candidates', {
+				method: 'POST',
+				headers: authHeaders(currentAuth),
+				body: JSON.stringify({ interviewerName: currentAuth.name }),
+			})
 				if (response.status === 401) {
 					resetSession('登录信息已失效，请重新登录')
 					return
@@ -132,7 +136,11 @@ export default function Interview() {
 		setLoginError('')
 		const nextAuth = { key, name }
 		try {
-			const response = await fetch('/api/candidates', { headers: authHeaders(nextAuth) })
+			const response = await fetch('/api/candidates', {
+				method: 'POST',
+				headers: authHeaders(nextAuth),
+				body: JSON.stringify({ interviewerName: nextAuth.name }),
+			})
 			if (response.status === 401) {
 				setLoginError('口令不正确')
 				return
@@ -202,7 +210,7 @@ export default function Interview() {
 		try {
 			const response = await fetch('/api/score', {
 				method: 'POST',
-				headers: { ...authHeaders(auth), 'Content-Type': 'application/json' },
+				headers: authHeaders(auth),
 				body: JSON.stringify({
 					registrationId: selected.id,
 					interviewerName: auth.name,

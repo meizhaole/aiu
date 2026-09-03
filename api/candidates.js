@@ -3,8 +3,8 @@ import { createPool, sendJson, getTrimmedString, isKeyAuthorized } from './_shar
 const pool = createPool();
 
 export default async function handler(req, res) {
-	if (req.method !== 'GET') {
-		res.setHeader('Allow', 'GET');
+	if (req.method !== 'POST') {
+		res.setHeader('Allow', 'POST');
 		return sendJson(res, 405, { success: false, message: 'Method Not Allowed' });
 	}
 
@@ -20,9 +20,29 @@ export default async function handler(req, res) {
 		});
 	}
 
+	const contentType = req.headers['content-type'] || '';
+
+	if (!contentType.includes('application/json') && typeof req.body !== 'object') {
+		return sendJson(res, 400, { success: false, message: '请求体必须是 JSON 格式' });
+	}
+
+	let body = req.body;
+
+	if (typeof body === 'string') {
+		try {
+			body = JSON.parse(body);
+		} catch {
+			return sendJson(res, 400, { success: false, message: 'JSON 解析失败' });
+		}
+	}
+
+	if (!body || typeof body !== 'object') {
+		return sendJson(res, 400, { success: false, message: '请求体无效' });
+	}
+
 	const department = getTrimmedString(req.query.department);
 	const keyword = getTrimmedString(req.query.keyword);
-	const interviewerName = getTrimmedString(req.headers['x-interviewer-name']);
+	const interviewerName = getTrimmedString(body.interviewerName);
 
 	const params = [];
 	const conditions = [];
