@@ -12,6 +12,6 @@
 - [x] scores 表 SQL（sql/create_scores.sql，需在 Neon 执行）
 - [x] 面试官打分页 /interview（口令+姓名登录、部门筛选、四维打分、评语）
 - [x] 管理端汇总页 /admin（平均分排行、评语明细、导出 CSV）
-- [x] 管理端淘汰/留下 + 最终部门分配 + 按部门导出留任名单（decisions 表，sql/create_decisions.sql）
+- [x] 管理端淘汰/通过 + 最终部门分配 + 按部门导出通过名单（decisions 表，sql/create_decisions.sql）
 - [ ] Neon 执行 decisions 建表 SQL
 - [ ] Neon 执行建表 SQL、Vercel 配置环境变量 INTERVIEW_KEY / ADMIN_KEY 后上线

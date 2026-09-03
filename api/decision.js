@@ -35,7 +35,7 @@ export default async function handler(req, res) {
 	}
 
 	if (status === 'kept' && !department) {
-		return sendJson(res, 400, { success: false, message: '留下时请选择最终部门' });
+		return sendJson(res, 400, { success: false, message: '通过时请选择最终部门' });
 	}
 
 	try {
