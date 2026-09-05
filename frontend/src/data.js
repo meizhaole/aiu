@@ -45,16 +45,36 @@ export const ASSOCIATION = {
   ],
   honors: [
     {
+      year: '2026',
+      title: '中国大学生计算机设计大赛国家三等奖',
+    },
+    {
+      year: '2025',
+      title: 'Soul App 元创营高校 AI Agent 创新赛一等奖',
+    },
+    {
+      year: '2026',
+      title: '全国大学生机器人大赛 ROBOTAC 创新挑战一等奖',
+    },
+    {
+      year: '2025',
+      title: '“大湾区杯”粤港澳 AI for Science 科技竞赛银奖',
+    },
+    {
+      year: '2025',
+      title: '蓝桥杯 Python/C++ B 组国赛三等奖',
+    },
+    {
+      year: '2025',
+      title: '蓝桥杯 Python/C++ B 组省赛一等奖',
+    },
+    {
       year: '2025',
       title: '蓝桥杯嵌入式设计与开发省级二等奖',
     },
     {
       year: '2025',
       title: '全国电子设计大赛省级三等奖',
-    },
-    {
-      year: '2024',
-      title: '“大湾区杯”粤港澳 AI for Science 科技竞赛二等奖',
     },
     {
       year: '2025',
@@ -70,19 +90,11 @@ export const ASSOCIATION = {
     },
     {
       year: '2025',
-      title: '全国人工智能应用创新大赛广东赛区特等奖、二等奖、三等奖',
+      title: '全国人工智能应用创新大赛广东赛区特等奖',
     },
     {
       year: '2025',
       title: '第六届“华数杯”全国大学生数学建模竞赛三等奖',
-    },
-    {
-      year: '2025',
-      title: '蓝桥杯 Python/C++ B 组国赛三等奖',
-    },
-    {
-      year: '2025',
-      title: '蓝桥杯 Python/C++ B 组省赛一等奖',
     },
     {
       year: '2024',
@@ -104,18 +116,6 @@ export const ASSOCIATION = {
       year: '2024',
       title: '广东省大学生计算机设计大赛暨第 17 届中国大学生计算机设计大赛港澳大湾区赛省级一等奖',
     },
-    {
-      year: '2024',
-      title: '蓝桥杯省赛 C/C++ 省级二等奖',
-    },
-    {
-      year: '2024',
-      title: '“华为 ICT 大赛 2023-2024”广东省实践赛云赛道本科组省级二等奖',
-    },
-    {
-      year: '2024',
-      title: '睿抗机器人开发者大赛（RAICOM）智慧零售赛项广东省省级一等奖、二等奖、三等奖',
-    },
   ],
 }
 
@@ -129,7 +129,7 @@ export const DEPARTMENTS = [
       '创智部是协会里最接近“把想法做出来”的地方，从功能验证到项目展示，大家会在真实协作中一起成长。',
     tags: ['项目开发', '技术探索', '作品实现'],
     logo: '/image/cz_logo.webp',
-    link: 'https://mp.weixin.qq.com/s/queEfOTnIjlVcyfn2dDPtQ',
+    link: 'https://mp.weixin.qq.com/s/jjXA8ASs4hKjOjTd6Ixzfw',
     responsibilities: [
       '参与前端页面、小程序原型和轻量项目的设计与开发。',
       '围绕 AI 与校园场景尝试做一些可展示、可体验的小作品。',
@@ -169,7 +169,7 @@ export const DEPARTMENTS = [
       '运营部是协会的节奏中枢，负责把每一场分享、每一次招新、每一个内容栏目组织成清晰且有吸引力的体验。',
     tags: ['活动策划', '社群运营', '内容统筹'],
     logo: '/image/yy_logo.webp',
-    link: 'https://mp.weixin.qq.com/s/EqCONnoo78-qgxkhfrEO_Q',
+    link: 'https://mp.weixin.qq.com/s/DUxRjEfhlArIQBxcTO84uA',
     responsibilities: [
       '策划学期主题活动、工作坊和开放日的整体流程。',
       '维护协会社群氛围，协调通知节奏、成员反馈与活动复盘。',
@@ -209,7 +209,7 @@ export const DEPARTMENTS = [
       '宣传部是协会的视觉与传播窗口，负责把复杂信息整理成更有吸引力、也更容易理解的表达方式。',
     tags: ['视觉设计', '品牌传播', '内容包装'],
     logo: '/image/xc_logo.webp',
-    link: 'https://mp.weixin.qq.com/s/KJa6xAZnK8IiYRZvXbvV5Q',
+    link: 'https://mp.weixin.qq.com/s/JVVp1Ro8zG22sE5Gp3pKQg',
     responsibilities: [
       '设计招新海报、活动主视觉、社交平台封面和图文物料。',
       '配合运营与项目节奏，完成活动宣传方案和内容包装。',
@@ -249,7 +249,7 @@ export const DEPARTMENTS = [
       '外联部让协会不只停留在内部运作，而是持续和校内组织、企业伙伴、兄弟社团建立合作连接。',
     tags: ['资源链接', '沟通谈判', '合作拓展'],
     logo: '/image/wl_logo.webp',
-    link: 'https://mp.weixin.qq.com/s/xNU1MSK5w71nIZytQT6DOg',
+    link: 'https://mp.weixin.qq.com/s/6GnQFSmURtTnwFdM6W9DIQ',
     responsibilities: [
       '对接校内外合作资源，推动讲座、赛事、联合活动等机会落地。',
       '准备合作沟通材料，明确活动需求、排期和资源交换方式。',
