@@ -1980,3 +1980,586 @@
     height: clamp(240px, 62vw, 320px);
   }
 }
+
+/* ==================== 手机端排版（各页面分组追加区） ==================== */
+
+/* @@MOBILE-A: 首页 + 顶部导航 @@ */
+
+/* —— 汉堡菜单（桌面隐藏，≤960px 启用） —— */
+.nav-toggle {
+  display: none;
+}
+
+.hud-nav-mobile {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .hud-topbar .hud-nav {
+    display: none;
+  }
+
+  .hud-topbar .nav-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border: 1px solid rgba(95, 212, 255, 0.35);
+    border-radius: 2px;
+    background: rgba(6, 15, 46, 0.55);
+    cursor: pointer;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .hud-topbar .nav-toggle:hover {
+    border-color: var(--cyan);
+    box-shadow: 0 0 14px rgba(95, 212, 255, 0.35);
+  }
+
+  .nav-toggle-bar {
+    width: 100%;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--cyan);
+    box-shadow: 0 0 6px rgba(95, 212, 255, 0.5);
+    transition: transform 220ms ease, opacity 180ms ease;
+  }
+
+  .nav-toggle[aria-expanded='true'] .nav-toggle-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded='true'] .nav-toggle-bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle[aria-expanded='true'] .nav-toggle-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .hud-nav-mobile {
+    display: flex;
+    flex-direction: column;
+    width: min(1180px, 100%);
+    margin: 0 auto;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: var(--panel);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition:
+      max-height 280ms ease,
+      opacity 200ms ease,
+      visibility 200ms ease,
+      margin-bottom 280ms ease,
+      border-color 200ms ease;
+  }
+
+  .hud-nav-mobile.is-open {
+    max-height: 520px;
+    opacity: 1;
+    visibility: visible;
+    margin-bottom: 18px;
+    border-color: var(--line-strong);
+    box-shadow:
+      inset 0 1px 0 rgba(143, 234, 255, 0.08),
+      0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .hud-nav-mobile .nav-btn {
+    justify-content: flex-start;
+    min-height: 48px;
+    padding: 12px 18px;
+    border: none;
+    border-bottom: 1px solid rgba(95, 212, 255, 0.1);
+    border-radius: 0;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+  }
+
+  .hud-nav-mobile .nav-btn.active {
+    border-bottom-color: rgba(95, 212, 255, 0.35);
+    box-shadow: inset 3px 0 0 var(--cyan);
+  }
+
+  .hud-nav-mobile .nav-btn-cta {
+    justify-content: center;
+    margin-left: 0;
+    border-bottom: none;
+  }
+
+  /* —— 首页：封面与区块收紧 —— */
+  .page .cover {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    min-height: auto;
+    text-align: center;
+  }
+
+  .page .cover .cover-right {
+    order: -1;
+  }
+
+  .page .cover .cover-emblem {
+    width: min(240px, 56%);
+  }
+
+  .page .cover .cover-title {
+    font-size: clamp(36px, 8vw, 60px);
+  }
+
+  .page .cover .cover-intro {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .page .cover .cover-actions {
+    justify-content: center;
+  }
+
+  .page .home-stack {
+    gap: 20px;
+    padding-bottom: 28px;
+  }
+
+  .page .about-panel {
+    padding: 24px 20px;
+  }
+
+  .page .preview-emblem {
+    width: 150px;
+  }
+
+  .page .dept-card-logo {
+    height: 110px;
+  }
+}
+
+@media (max-width: 620px) {
+  .hud-topbar .brand-text i {
+    display: none;
+  }
+
+  .page .cover .cover-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+  }
+
+  .page .cover .cover-title {
+    font-size: clamp(34px, 11vw, 48px);
+  }
+
+  .page .cover .cover-tagline {
+    font-size: clamp(16px, 4.5vw, 20px);
+  }
+
+  .page .cover .cover-intro {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .page .cover .cover-actions {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 26px;
+  }
+
+  .page .cover .cover-btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .page .home-stack {
+    gap: 16px;
+    padding-bottom: 24px;
+  }
+
+  .page .about-panel {
+    padding: 20px 16px;
+  }
+
+  .page .about-panel .section-title h2 {
+    font-size: clamp(18px, 5vw, 21px);
+  }
+
+  .page .about-panel .section-title p {
+    font-size: 13px;
+  }
+
+  .page .about-intro-text p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .page .about-highlight span {
+    font-size: 13px;
+  }
+
+  .page .preview-emblem {
+    width: 120px;
+  }
+
+  .page .mini-stat-card strong {
+    font-size: 20px;
+  }
+
+  .page .mini-stat-card span {
+    font-size: 13px;
+  }
+
+  .page .dept-card {
+    gap: 12px;
+    padding: 16px 12px;
+  }
+
+  .page .dept-card-logo {
+    height: 96px;
+  }
+
+  .page .dept-card-name {
+    font-size: 16px;
+  }
+
+  .page .dept-card-desc {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .page .process-card-extended {
+    padding: 16px 14px;
+  }
+
+  .page .process-card-extended p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .page .about-cta {
+    gap: 14px;
+    padding: 28px 16px;
+  }
+
+  .page .about-cta p {
+    font-size: clamp(15px, 4vw, 18px);
+  }
+}
+
+/* @@MOBILE-B: 部门列表 / 部门详情 / 招新流程页 @@ */
+
+/* —— 平板及以下：间距收紧、字号弹性 —— */
+@media (max-width: 960px) {
+  .page-hero {
+    margin-bottom: 24px;
+  }
+
+  .page-stack {
+    gap: 24px;
+    padding-bottom: 32px;
+  }
+
+  .page-stack .about-panel {
+    padding: 24px 20px;
+  }
+
+  .page-stack .about-panel-compact {
+    padding: 20px 18px;
+  }
+
+  .section-title h2 {
+    font-size: clamp(18px, 2.6vw, 21px);
+  }
+
+  .dept-grid {
+    gap: 12px;
+  }
+
+  .dept-card {
+    gap: 12px;
+    padding: 18px 16px;
+  }
+
+  .dept-card-logo {
+    height: clamp(88px, 20vw, 120px);
+  }
+
+  .dept-card-logo-hero {
+    height: clamp(112px, 24vw, 150px);
+  }
+
+  .dept-hero-card {
+    gap: 14px;
+  }
+
+  .process-card-extended {
+    padding: 16px 14px;
+  }
+
+  .process-card-extended h3 {
+    font-size: clamp(16px, 2.4vw, 18px);
+  }
+
+  .feature-card {
+    padding: 16px 14px;
+  }
+
+  .about-cta {
+    padding: 32px 18px;
+  }
+}
+
+/* —— 手机：部门卡片横向重排、按钮全宽、触控目标加大 —— */
+@media (max-width: 620px) {
+  .page-hero-copy h1,
+  .empty-state h1 {
+    font-size: clamp(26px, 7.5vw, 34px);
+  }
+
+  .page-hero-actions,
+  .panel-actions {
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .page-hero-actions .primary-btn,
+  .page-hero-actions .secondary-btn,
+  .panel-actions .primary-btn,
+  .panel-actions .secondary-btn,
+  .cover-actions .cover-btn,
+  .dept-external-link {
+    width: 100%;
+  }
+
+  .dept-external-link {
+    align-self: auto;
+  }
+
+  /* 部门列表卡片：竖排改横排（logo 左、信息右），触控目标为整卡 */
+  .dept-card {
+    display: grid;
+    grid-template-columns: clamp(72px, 22vw, 92px) minmax(0, 1fr);
+    grid-template-areas:
+      "logo body"
+      "logo tags"
+      "logo cta";
+    align-items: center;
+    gap: 10px 14px;
+    padding: 16px 14px;
+  }
+
+  .dept-card-logo {
+    grid-area: logo;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .dept-card-body {
+    grid-area: body;
+    gap: 4px;
+    text-align: left;
+  }
+
+  .dept-card-name {
+    font-size: 16px;
+  }
+
+  .dept-card-tags {
+    grid-area: tags;
+    justify-content: flex-start;
+  }
+
+  .dept-card-cta {
+    grid-area: cta;
+    margin-top: 0;
+    padding-top: 8px;
+    text-align: left;
+  }
+
+  /* 详情页 hero 卡：logo 收小居中，整卡保持纵排 */
+  .dept-hero-card {
+    gap: 12px;
+  }
+
+  .dept-hero-card .dept-card-logo-hero {
+    height: clamp(96px, 28vw, 130px);
+  }
+
+  .dept-hero-card .dept-card-tags {
+    justify-content: center;
+  }
+
+  .process-card-head {
+    gap: 8px;
+  }
+
+  .about-cta {
+    gap: 14px;
+    padding: 26px 16px;
+  }
+
+  .about-cta p {
+    font-size: 15px;
+  }
+}
+
+/* —— ≤960px：报名页双栏合一，长表单改单列 —— */
+@media (max-width: 960px) {
+  /* 左侧信息卡取消吸顶，避免滚动时遮挡表单 */
+  .shell .hero-card {
+    position: static;
+  }
+
+  /* 表单字段与部门说明改单列（覆盖 780px 断点的双列） */
+  .form .grid-2,
+  .form .dept-info {
+    grid-template-columns: 1fr;
+  }
+
+  .form .grid-2 {
+    gap: 16px;
+  }
+
+  .form-card .form {
+    gap: 20px;
+  }
+}
+
+/* —— ≤620px：手机 —— */
+@media (max-width: 620px) {
+  /* 报名页 hero 卡：收紧内边距与标题字号 */
+  .shell .hero-card,
+  .shell .form-card {
+    padding: 20px 16px;
+  }
+
+  .shell .hero-card h1 {
+    font-size: clamp(26px, 8vw, 32px);
+  }
+
+  .shell .hero-card .hero-copy {
+    font-size: 13px;
+  }
+
+  /* 招新流程 timeline：触点缩小、间距收紧 */
+  .shell .hero-card .timeline {
+    gap: 8px;
+  }
+
+  .shell .hero-card .timeline li {
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .shell .hero-card .tl-phase {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+  }
+
+  /* 表单纵向节奏收紧 */
+  .form-card .form {
+    gap: 18px;
+  }
+
+  .form-card .field {
+    gap: 6px;
+  }
+
+  /* 字段标签允许折行，避免与「必填/可选」徽章挤压溢出 */
+  .form-card .field-label {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+  }
+
+  /* 输入控件：≥16px 字号防止 iOS 聚焦缩放（高度沿用 48px ≥ 44px 触达标准） */
+  .form-card .input,
+  .form-card .textarea {
+    font-size: 16px;
+  }
+
+  /* 是/否分段选择：整行铺满、两键平分，扩大触控面积 */
+  .form-card .check-group {
+    gap: 14px;
+  }
+
+  .form-card .segmented-field {
+    min-width: 0;
+  }
+
+  .form-card .segmented {
+    align-self: stretch;
+    display: flex;
+  }
+
+  .form-card .seg-btn {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 10px;
+  }
+
+  /* 提交区：按钮全宽纵排，主按钮置顶更醒目 */
+  .form-card .actions,
+  .success-card .actions {
+    flex-direction: column-reverse;
+  }
+
+  .form-card .actions .primary-btn,
+  .form-card .actions .secondary-btn,
+  .success-card .actions .primary-btn,
+  .success-card .actions .secondary-btn {
+    width: 100%;
+  }
+
+  .form-card .actions .primary-btn {
+    font-size: 14px;
+  }
+
+  /* 关于 / 联系 / FAQ / 404：页面纵向间距收紧 */
+  .page .page-stack {
+    gap: 16px;
+    padding-bottom: 24px;
+  }
+
+  /* 荣誉条目：年份字号与内边距收紧 */
+  .page .honor-item {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .page .honor-item-year {
+    font-size: 24px;
+  }
+
+  /* 团建轮播内容卡 */
+  .page .team-carousel-content {
+    padding: 16px;
+  }
+
+  /* FAQ 手风琴：保证触达高度与阅读边距 */
+  .page .faq-question {
+    gap: 12px;
+    padding: 15px 14px 14px;
+    min-height: 48px;
+  }
+
+  .page .faq-answer {
+    padding: 0 14px 15px;
+  }
+
+  .page .faq-answer p {
+    font-size: 14px;
+  }
+
+  /* 联系页二维码卡片 */
+  .page .contact-image-card {
+    padding: 14px;
+  }
+}
