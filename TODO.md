@@ -7,6 +7,7 @@
 - [x] 三页状态切换导航 + 顶栏会徽
 - [ ] 部门招新推文链接已接入，后续如有更新替换 data.js
 - [ ] 活动照片补充（如需新增，放 public/image 并更新 data.js）
+- [x] 全站手机端排版（导航汉堡菜单、各页面 960/620 断点适配，含 Admin/Interview）
 
 ## 面试打分系统
 - [x] scores 表 SQL（sql/create_scores.sql，需在 Neon 执行）
