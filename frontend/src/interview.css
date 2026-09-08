@@ -407,3 +407,103 @@
     transform: translate(-50%, 0);
   }
 }
+
+/* ==================== 手机端排版 ==================== */
+
+/* —— 平板 / 小屏（≤960px）：打分布局已由上方规则折叠为单列 —— */
+@media (max-width: 960px) {
+  .itv .itv-list {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+
+  /* 触屏下保证小按钮可点 */
+  .itv .itv-mini-btn,
+  .itv .itv-filter-btn {
+    min-height: 44px;
+  }
+
+  .itv .back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* —— 手机（≤620px）：单列优先，输入与打分区占满屏宽 —— */
+@media (max-width: 620px) {
+  .itv {
+    gap: 14px;
+  }
+
+  .itv .itv-login-card {
+    margin-top: 5vh;
+  }
+
+  .itv .itv-session {
+    padding: 10px 14px;
+  }
+
+  /* 搜索框整行，便于手机输入 */
+  .itv .itv-search {
+    flex-basis: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .itv .itv-list {
+    grid-template-columns: 1fr;
+  }
+
+  .itv .itv-card {
+    padding: 14px;
+  }
+
+  /* 维度标签上置，5 个分值块弹性铺满一行（高度仍 ≥48px 易点） */
+  .itv .itv-dim {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .itv .itv-dim-label {
+    width: auto;
+  }
+
+  .itv .itv-dim-blocks {
+    display: flex;
+    width: 100%;
+  }
+
+  .itv .itv-score-block {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    height: 48px;
+    font-size: 19px;
+  }
+
+  /* 16px 输入字号，避免 iOS 聚焦时页面自动放大 */
+  .itv .input,
+  .itv .textarea {
+    font-size: 16px;
+  }
+
+  /* 提交 / 返回按钮平分一行，保持 ≥48px 触达高度 */
+  .itv .actions {
+    gap: 10px;
+  }
+
+  .itv .actions .primary-btn,
+  .itv .actions .secondary-btn {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .itv .itv-total-bar strong {
+    font-size: 24px;
+  }
+
+  .itv .itv-toast {
+    max-width: calc(100vw - 32px);
+  }
+}
