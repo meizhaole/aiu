@@ -244,7 +244,7 @@ export default function Register() {
     <main className="shell">
       <section className="hero-card">
         <Link className="back-link" to="/">
-          ← 返回首页
+          ← 返回
         </Link>
         <p className="eyebrow">招新报名 // 2026</p>
         <h1>加入 AIU，与智能未来同行</h1>
@@ -294,12 +294,12 @@ export default function Register() {
       <section className="form-card">
         <form className="form" onSubmit={handleSubmit} noValidate>
           <div className="form-banner">
-            本页为正式报名表，请确认信息准确后再提交。标记「可选」的内容可按需填写。
+            本页就是正式报名表啦！确认信息准确后再提交噢！标记「可选」的内容写不写都没关系呀～
           </div>
 
           <div className="section-title">
             <h2>基本信息</h2>
-            <p>用于识别报名者身份与后续联系。</p>
+            <p>这不得让我们知道你是谁呀~</p>
           </div>
 
           <div className="grid-2">
@@ -319,7 +319,7 @@ export default function Register() {
                 autoComplete="organization"
                 value={form.college}
                 onChange={(value) => updateField('college', value)}
-                placeholder="例如：计算机学院"
+                placeholder="例如：人工智能学院"
               />
             </Field>
 
@@ -329,7 +329,7 @@ export default function Register() {
                 autoComplete="off"
                 value={form.gradeMajorClass}
                 onChange={(value) => updateField('gradeMajorClass', value)}
-                placeholder="例如：2024级 软件工程 1班"
+                placeholder="例如：26AI1"
               />
             </Field>
 
@@ -418,7 +418,7 @@ export default function Register() {
 
           <div className="section-title">
             <h2>个人补充</h2>
-            <p>这些内容将帮助我们更全面地了解你。</p>
+            <p>这些内容将帮助我们更全面地了解你噢！</p>
           </div>
 
           <div className="stack">
@@ -428,7 +428,7 @@ export default function Register() {
                 autoComplete="off"
                 value={form.selfIntroduction}
                 onChange={(value) => updateField('selfIntroduction', value)}
-                placeholder="例如：你的性格、为什么对人工智能感兴趣、希望在这里收获什么"
+                placeholder="例如：你的性格、为什么对人工智能协会感兴趣、希望在这里收获什么···随便发挥就好啦~"
                 rows={5}
                 maxLength={500}
               />
@@ -440,7 +440,7 @@ export default function Register() {
                 autoComplete="off"
                 value={form.hobbiesOrSpecialties}
                 onChange={(value) => updateField('hobbiesOrSpecialties', value)}
-                placeholder="例如：摄影、剪辑、吉他、写作等"
+                placeholder="例如：摄影、剪辑、吉他、写作、打桌游等"
                 rows={3}
                 maxLength={300}
               />
@@ -452,7 +452,7 @@ export default function Register() {
                 autoComplete="off"
                 value={form.reasonToJoin}
                 onChange={(value) => updateField('reasonToJoin', value)}
-                placeholder="为什么想加入我们？"
+                placeholder="为什么想加入我们呀？我们非常期待你的回答！"
                 rows={4}
                 maxLength={500}
               />
@@ -460,7 +460,7 @@ export default function Register() {
 
             <Field
               label="科创经历详情"
-              hint={form.hasTechExperience ? '请填写' : '选择“是否有科创经历”为“是”后填写'}
+              hint={form.hasTechExperience ? '请填写' : '选择“是否有科创经历”为“是”后填写，没有的就不用写啦~'}
               error={errors.techExperienceDetails}
             >
               <TextArea
