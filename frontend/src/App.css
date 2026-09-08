@@ -242,6 +242,7 @@
   align-items: center;
   gap: 8px;
   margin: 0 0 16px;
+  margin-left: 14px;
   padding: 5px 10px;
   border: 1px solid rgba(95, 212, 255, 0.35);
   border-radius: 2px;

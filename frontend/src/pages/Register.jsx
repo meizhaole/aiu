@@ -215,7 +215,8 @@ export default function Register() {
           <p className="eyebrow">提交成功</p>
           <h1>你的报名信息已进入审核队列</h1>
           <p className="hero-copy">
-            系统已成功接收本次报名。请保留下方编号，后续如需核对信息或补充说明时可以直接使用。
+            恭喜你报名成功啦！注意留意群内的一面信息噢~期待你的加入呀~
+          
           </p>
           <div className="result-grid">
             <div>
@@ -244,7 +245,7 @@ export default function Register() {
     <main className="shell">
       <section className="hero-card">
         <Link className="back-link" to="/">
-          ← 返回
+          ← 返回首页
         </Link>
         <p className="eyebrow">招新报名 // 2026</p>
         <h1>加入 AIU，与智能未来同行</h1>
