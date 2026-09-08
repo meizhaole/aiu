@@ -622,3 +622,231 @@
     align-items: flex-start;
   }
 }
+
+/* ==================== 手机端排版 ==================== */
+
+/* —— 平板 / 窄屏（≤960px）：表格行卡片化，志愿下沉为信息行 —— */
+@media (max-width: 960px) {
+  .admin {
+    gap: 16px;
+    padding: clamp(40px, 6vh, 64px) 20px 40px;
+  }
+
+  .admin-topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .admin-title h1 {
+    font-size: 24px;
+  }
+
+  .admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .admin-actions .admin-btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 0 12px;
+  }
+
+  .admin-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .admin-filter {
+    display: flex;
+    width: 100%;
+  }
+
+  .admin-filter .seg-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 4px;
+    letter-spacing: 0.02em;
+  }
+
+  .admin-board {
+    padding: 18px 14px;
+  }
+
+  /* 卡片化：隐藏表头，主信息一行，志愿两行缀于姓名下方 */
+  .rank-head {
+    display: none;
+  }
+
+  .rank-row {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "no name score"
+      "no dept1 score"
+      "no dept2 score";
+    row-gap: 4px;
+  }
+
+  .rank-count {
+    display: none;
+  }
+
+  .rank-row .rank-score {
+    align-items: flex-end;
+  }
+
+  .rank-row .rank-dept-first {
+    grid-area: dept1;
+  }
+
+  .rank-row .rank-dept-second {
+    grid-area: dept2;
+  }
+
+  .rank-row .rank-dept {
+    font-size: 12px;
+  }
+
+  .rank-row .rank-dept-first::before,
+  .rank-row .rank-dept-second::before {
+    margin-right: 6px;
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--frost-dim);
+  }
+
+  .rank-row .rank-dept-first::before {
+    content: "志愿一";
+  }
+
+  .rank-row .rank-dept-second::before {
+    content: "志愿二";
+  }
+
+  .decision-btn {
+    min-height: 44px;
+    padding: 11px 24px;
+  }
+
+  .decision-dept {
+    min-height: 44px;
+  }
+
+  .score-cards {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
+
+/* —— 手机（≤620px）：单列紧凑卡片 —— */
+@media (max-width: 620px) {
+  .admin {
+    gap: 12px;
+    padding: 32px 14px;
+  }
+
+  .admin-login-wrap {
+    padding: 24px 16px;
+  }
+
+  .admin-panel {
+    padding: 26px 20px;
+  }
+
+  .admin-login h1 {
+    font-size: 26px;
+  }
+
+  .admin-title h1 {
+    font-size: 21px;
+  }
+
+  .admin-title-sub {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+  }
+
+  .admin-actions .admin-btn {
+    flex: 1 1 calc(50% - 5px);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+
+  .admin-board {
+    padding: 14px 10px;
+  }
+
+  .rank-row {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    column-gap: 8px;
+    padding: 12px 10px;
+  }
+
+  .rank-no {
+    font-size: 14px;
+  }
+
+  .rank-name {
+    font-size: 14px;
+  }
+
+  .rank-name-meta {
+    font-size: 11px;
+  }
+
+  .rank-score {
+    min-width: 68px;
+  }
+
+  .rank-score strong {
+    font-size: 19px;
+  }
+
+  .rank-detail {
+    padding: 12px 10px 14px;
+  }
+
+  .decision-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .decision-btns {
+    display: flex;
+  }
+
+  .decision-btns .decision-btn {
+    flex: 1 1 0;
+    min-height: 46px;
+  }
+
+  .decision-dept-label {
+    justify-content: space-between;
+  }
+
+  .decision-dept {
+    flex: 1;
+  }
+
+  .score-cards {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .score-card {
+    padding: 14px;
+  }
+
+  .score-card-dims {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .score-card-total {
+    font-size: 22px;
+  }
+}

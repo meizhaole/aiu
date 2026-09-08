@@ -378,8 +378,8 @@ export default function Admin() {
                       </span>
                     </span>
                     <span className="rank-count">{item.scoreCount ?? 0}</span>
-                    <span className="rank-dept">{item.firstChoiceDepartment || '—'}</span>
-                    <span className="rank-dept">{item.secondChoiceDepartment || '—'}</span>
+                    <span className="rank-dept rank-dept-first">{item.firstChoiceDepartment || '—'}</span>
+                    <span className="rank-dept rank-dept-second">{item.secondChoiceDepartment || '—'}</span>
                   </button>
                   {expanded ? (
                     <div className="rank-detail">
